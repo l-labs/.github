@@ -4,7 +4,36 @@ L is a columnar database and vector language in a single small binary:
 an interpreter, a query engine, and a storage layer with no dependencies
 and nothing to configure. You type a query; it runs at memory speed.
 
-The latest release, docs, and quickstart live at **[lv1.sh](https://lv1.sh)**.
+```sh
+git clone https://github.com/l-labs/l-sdk.git && l-sdk/install.sh --yes
+```
+
+This installs L on Linux x86-64 or a Mac with Apple silicon, with clients for
+C, Rust and Python, Parquet, ClickHouse files and SQL. It takes under a minute
+on most machines. Open a new terminal and type `l`. L is an evaluation release:
+each one starts for 30 days after it was built.
+
+[Releases](https://github.com/l-labs/l-sdk/releases/latest) ·
+[Language reference](https://github.com/l-labs/l-sdk/blob/main/docs/LREF.md) ·
+[Docs](https://lv1.sh/docs) · [lv1.sh](https://lv1.sh)
+
+## Repositories
+
+| | |
+|---|---|
+| [l-sdk](https://github.com/l-labs/l-sdk) | Install L here. C, Rust and Python, IPC and in-process; plugins, debugger, examples |
+| [ltrace](https://github.com/l-labs/ltrace) | See what a running L does, on Linux, without a restart |
+| [db-benchmark](https://github.com/l-labs/db-benchmark/tree/main/l) | The groupby suite, L and DuckDB |
+| [master-benchmark](https://github.com/l-labs/master-benchmark) | 135 operations, to compare engines that run q |
+
+In l-sdk:
+
+| | |
+|---|---|
+| [lPy](https://github.com/l-labs/l-sdk/blob/main/ffi/python/lpy/SETUP.md) | L and Python in one process: each calls the other |
+| [C](https://github.com/l-labs/l-sdk/blob/main/docs/guides/C.md), [Rust](https://github.com/l-labs/l-sdk/blob/main/docs/guides/Rust.md), [Python](https://github.com/l-labs/l-sdk/blob/main/docs/guides/Python.md) | Query a server, or run L in your program (Enterprise) |
+| [Parquet](https://github.com/l-labs/l-sdk/blob/main/docs/guides/Parquet.md), [ClickHouse](https://github.com/l-labs/l-sdk/blob/main/docs/guides/ClickHouse.md), [SQL](https://github.com/l-labs/l-sdk/blob/main/docs/guides/SQL.md) | Read and write other formats, query L's tables in SQL |
+| [Debugger](https://github.com/l-labs/l-sdk/blob/main/dbg/README.md) | Breakpoints in the terminal, VS Code and Neovim |
 
 ## Why it's fast
 
@@ -27,28 +56,11 @@ of the raw data.
 
 ## Performance
 
-On the [db-benchmark](https://github.com/l-labs/db-benchmark) groupby
-suite at 50 GB (1 billion rows), L is faster than DuckDB on all ten
-queries, 3.1× on the geometric mean, with every result checksum
-validated. On the [TSBS](https://github.com/l-labs/tsbs) cpu workload
-it wins all fifteen query types against the leading commercial
-time-series engine, 2.4× on the geometric mean. Full tables, hardware,
-and methodology are in each repo.
-
-## Repositories
-
-| | |
-|---|---|
-| [rust_ipc](https://github.com/l-labs/rust_ipc) | Rust client (`l-rs`) |
-| [python_ipc](https://github.com/l-labs/python_ipc) | Python client, prebuilt wheels |
-| [bun_ipc](https://github.com/l-labs/bun_ipc) | Bun/TypeScript client |
-| [arrow_interop](https://github.com/l-labs/arrow_interop) | Apache Arrow IPC reader/writer |
-| [parquet_interop](https://github.com/l-labs/parquet_interop) | Apache Parquet reader/writer |
-| [db-benchmark](https://github.com/l-labs/db-benchmark) | groupby suite vs DuckDB |
-| [tsbs](https://github.com/l-labs/tsbs) | time-series benchmark |
-| [master-benchmark](https://github.com/l-labs/master-benchmark) | 135-op cross-runtime suite |
+On the db-benchmark groupby suite at 50 GB (1 billion rows), L was faster than
+DuckDB on nine of ten queries, 3.1× on the geometric mean, with row counts and
+column checksums compared. This is from July 2026, with an earlier release:
+[table, hardware and method](https://github.com/l-labs/db-benchmark/blob/main/l/RESULTS.md).
 
 Reading: [why L](https://lv1.sh/blog/why-l),
 [compute on compressed](https://lv1.sh/blog/compute-on-compressed),
-[SIMD: making every cycle count](https://lv1.sh/blog/simd-making-every-cycle-count),
-[docs](https://lv1.sh/docs).
+[SIMD: making every cycle count](https://lv1.sh/blog/simd-making-every-cycle-count).
